@@ -1165,7 +1165,7 @@ pub(crate) enum ConstantStoreSite<'a> {
     Directory,
 }
 
-const AUDITED_ALIAS_PIPELINES: [&str; 27] = [
+const AUDITED_ALIAS_PIPELINES: [&str; 28] = [
     "[compute 038bdace6570bb21]",
     "[compute 07139fa076867d69]",
     "[compute 0b3e34ae77f616b4]",
@@ -1193,6 +1193,7 @@ const AUDITED_ALIAS_PIPELINES: [&str; 27] = [
     "[compute ec34a3f2e09aed11]",
     "[compute ed69c79e3b511b2d]",
     "[compute fdd56d97a806bcca]",
+    "[compute e99d19aac5b0bcb4]",
 ];
 
 impl StoreWriter<'_> {
@@ -1515,18 +1516,18 @@ mod cpu_constant_store_tests {
     }
 
     #[test]
-    fn only_the_twenty_seven_audited_shaders_may_store_through_the_whole_heap() {
-        let name = concat!(module_path!(), "::only_the_twenty_seven_audited_shaders_may_store_through_the_whole_heap");
+   fn only_the_twenty_eight_audited_shaders_may_store_through_the_whole_heap() {
+        let name = concat!(module_path!(), "::only_the_twenty_eight_audited_shaders_may_store_through_the_whole_heap");
         crate::cardmem::isolated_gpu_test(name, None, || {
             let pools = test_cpu_constant_pools(BASE);
-            let audited: [u64; 27] = [
+            let audited: [u64; 28] = [
                 0x038bdace6570bb21_u64, 0x07139fa076867d69, 0x0b3e34ae77f616b4, 0x17af15c4015cb4b6,
                 0x1c4b3c0547e3e6fa, 0x21f7ad7863620328, 0x42f717f1b4d18e94, 0x508bd37c5156bbe2,
                 0x55679a0547649d0b, 0x642c992aea44f66d, 0x651c3e09492461e5, 0x67988243e32ad516,
                 0x6b638f32efd6f858, 0x762e01e4d6e652e1, 0x7c9a6a83826cdfac, 0x88a12330273d9aa5,
                 0x89d08e561897d4e5, 0x904e1f56f1746c7a, 0x9209777e8face9dd, 0xa15ad6b6288a52ae,
                 0xa80875c42562d595, 0xb596b079cd2b9654, 0xda96a8117d87567a, 0xe7ba950e6f1e07a1,
-                0xec34a3f2e09aed11, 0xed69c79e3b511b2d, 0xfdd56d97a806bcca,
+                0xe99d19aac5b0bcb4, 0xec34a3f2e09aed11, 0xed69c79e3b511b2d, 0xfdd56d97a806bcca,
             ];
             for hash in audited {
                 let pipeline = format!("[compute {hash:016x}]");
